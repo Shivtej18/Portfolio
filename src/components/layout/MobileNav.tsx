@@ -10,33 +10,75 @@ export function MobileNav() {
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const previousOverflowRef = useRef<string>("");
   const wasOpenRef = useRef(false);
 
   useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
     if (open) {
       wasOpenRef.current = true;
-      const previousOverflow = document.body.style.overflow;
+      previousOverflowRef.current = document.body.style.overflow;
       document.body.style.overflow = "hidden";
+
+      if (!dialog.open) {
+        dialog.showModal();
+      }
       closeRef.current?.focus();
 
       const handleKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
+        if (event.key !== "Tab") return;
+        const focusable = Array.from(
+          dialog.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      };
+
+      const mediaQuery = window.matchMedia("(min-width: 768px)");
+      const handleMediaChange = (event: MediaQueryListEvent) => {
+        if (event.matches) {
           setOpen(false);
         }
       };
 
-      window.addEventListener("keydown", handleKeyDown);
+      dialog.addEventListener("keydown", handleKeyDown);
+      mediaQuery.addEventListener("change", handleMediaChange);
       return () => {
-        document.body.style.overflow = previousOverflow;
-        window.removeEventListener("keydown", handleKeyDown);
+        dialog.removeEventListener("keydown", handleKeyDown);
+        mediaQuery.removeEventListener("change", handleMediaChange);
+        document.body.style.overflow = previousOverflowRef.current;
       };
     }
+
+    if (dialog.open) {
+      dialog.close();
+    }
+    document.body.style.overflow = previousOverflowRef.current;
 
     if (wasOpenRef.current) {
       wasOpenRef.current = false;
       toggleRef.current?.focus();
     }
   }, [open]);
+
+  function handleCancel(event: React.SyntheticEvent<HTMLDialogElement>) {
+    event.preventDefault();
+    setOpen(false);
+  }
 
   return (
     <div className="md:hidden">
@@ -49,22 +91,18 @@ export function MobileNav() {
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
         className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border-interactive bg-surface text-text-primary transition-colors duration-150 hover:bg-surface-elevated"
       >
-        {open ? (
-          <X className="h-5 w-5" aria-hidden="true" />
-        ) : (
-          <Menu className="h-5 w-5" aria-hidden="true" />
-        )}
+        <Menu className="h-5 w-5" aria-hidden="true" />
       </button>
 
-      {open ? (
-        <div
-          id="mobile-nav-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          className="fixed inset-0 z-50 flex flex-col bg-background"
-        >
-          <div className="flex h-16 items-center justify-between border-b border-border px-5">
+      <dialog
+        ref={dialogRef}
+        id="mobile-nav-drawer"
+        aria-label="Mobile navigation"
+        onCancel={handleCancel}
+        className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-background p-0 text-text-primary backdrop:bg-transparent md:hidden"
+      >
+        <div className="flex h-full flex-col">
+          <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-5">
             <Link
               href="/"
               onClick={() => setOpen(false)}
@@ -85,7 +123,7 @@ export function MobileNav() {
 
           <nav
             aria-label="Mobile primary navigation"
-            className="flex flex-1 flex-col justify-between px-5 py-8"
+            className="flex flex-1 flex-col justify-between overflow-y-auto px-5 py-8"
           >
             <ul className="space-y-2">
               {siteConfig.navItems.map((item) => (
@@ -139,7 +177,7 @@ export function MobileNav() {
             </div>
           </nav>
         </div>
-      ) : null}
+      </dialog>
     </div>
   );
 }

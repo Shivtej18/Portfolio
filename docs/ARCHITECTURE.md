@@ -20,7 +20,7 @@ Static-first Next.js App Router portfolio using React Server Components by defau
   - `src/components/layout/Footer.tsx` (Site footer)
   - `src/components/ui/{Container,Section,SectionHeading,Button,TextLink,StatusIndicator}.tsx`
 - **Client Components (`"use client"`):**
-  - `src/components/layout/MobileNav.tsx` (Mobile drawer state, Escape-to-close, focus restoration, body scroll lock)
+  - `src/components/layout/MobileNav.tsx` (Native `<dialog>` `showModal()` top-layer drawer, `Tab`/`Shift+Tab` focus trap, `Escape`/resize handling, focus restoration, body scroll lock)
   - `src/components/ui/CopyButton.tsx` (`navigator.clipboard` interaction & live feedback)
 
 ## Current Structure (Phase 2)

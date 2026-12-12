@@ -25,10 +25,10 @@ export function Footer() {
   }>;
 
   return (
-    <footer className="border-t border-border bg-background py-12 md:py-16">
+    <footer className="border-t border-border bg-background py-10 md:py-16">
       <Container>
-        <div className="grid gap-10 md:grid-cols-12 md:gap-8">
-          <div className="space-y-3 md:col-span-5">
+        <div className="grid gap-7 md:grid-cols-12 md:gap-8">
+          <div className="space-y-2 md:col-span-5 md:space-y-3">
             <Link
               href="/"
               className="inline-block font-mono text-sm font-medium tracking-tight text-text-primary transition-colors hover:text-accent"
@@ -43,11 +43,11 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="space-y-3 md:col-span-3">
+          <div className="space-y-2 md:col-span-3 md:space-y-3">
             <p className="font-mono text-xs tracking-[0.12em] text-text-muted uppercase">
               Navigation
             </p>
-            <ul className="space-y-2">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 md:block md:space-y-2">
               {siteConfig.navItems.map((item) => (
                 <li key={item.label}>
                   <Link
@@ -69,7 +69,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="space-y-3 md:col-span-4">
+          <div className="space-y-2 md:col-span-4 md:space-y-3">
             <p className="font-mono text-xs tracking-[0.12em] text-text-muted uppercase">
               Connect
             </p>
@@ -97,7 +97,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-2.5 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between md:mt-10 md:gap-3 md:pt-6">
           <p className="font-mono text-xs text-text-muted">
             © {siteConfig.copyrightYear} {siteConfig.name}
           </p>
