@@ -25,9 +25,9 @@ export const siteConfig = {
     linkedin: null as string | null,
   },
   navItems: [
-    { label: "Projects", href: "#tokens" },
-    { label: "Experience", href: "#typography" },
-    { label: "About", href: "#components" },
+    { label: "Projects", href: "#projects" },
+    { label: "Experience", href: "#experience" },
+    { label: "About", href: "#about" },
   ] satisfies ReadonlyArray<NavItem>,
-  contactHref: "#layout-preview",
+  contactHref: "#contact",
 } as const;

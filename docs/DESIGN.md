@@ -49,3 +49,9 @@ Defined as CSS custom properties in `src/app/globals.css` and exposed to Tailwin
 - **Focus Indicators:** Global `:focus-visible` 2px solid `#E7653B` with `2px` offset.
 - **Interactive Boundaries:** Secondary buttons and controls use `border-border-interactive` (`#55595E`).
 - **Reduced Motion:** `prefers-reduced-motion: reduce` disables smooth scrolling, animations, and transitions globally.
+
+## Hero 3D Visual Direction (Phase 4 Target)
+
+- **Concept:** A simple stylized 3D developer sitting at a minimal desk writing code (hoodie, single monitor, keyboard and mouse, office chair, subtle warm orange lighting).
+- **Exclusions:** No floating technology logos, server racks, complex environments, neon lighting, or decorative particles.
+- **Phase 3 State:** Reserved `aspect-[4/3]` placeholder in `HeroSection.tsx` to prevent layout shift when the GLB + React Three Fiber scene is integrated in Phase 4.
